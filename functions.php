@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CUE_TERMINAL_VERSION', '1.0.1' );
+define( 'CUE_TERMINAL_VERSION', '1.0.2' );
 
 /**
  * Front-end assets: extra CSS that theme.json cannot express, and the small
