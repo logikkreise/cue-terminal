@@ -1,0 +1,51 @@
+name: Release theme zip
+
+# Push a tag like v1.0.3 (matching "Version:" in style.css) and this builds
+# cue-terminal.zip and attaches it to a GitHub Release.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to (re)build, e.g. v1.0.2'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Check version matches tag
+        run: |
+          version=$(grep -m1 '^Version:' style.css | awk '{print $2}')
+          if [ "v$version" != "$TAG" ]; then
+            echo "::error::Tag $TAG does not match style.css Version $version"
+            exit 1
+          fi
+
+      - name: Build zip
+        run: |
+          mkdir -p dist/cue-terminal
+          git archive HEAD | tar -x -C dist/cue-terminal
+          cd dist
+          zip -qr cue-terminal.zip cue-terminal
+          unzip -l cue-terminal.zip | tail -1
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/cue-terminal.zip --clobber
+          else
+            gh release create "$TAG" dist/cue-terminal.zip --title "Cue Terminal $TAG" --generate-notes
+          fi
