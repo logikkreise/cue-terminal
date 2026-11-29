@@ -21,3 +21,8 @@ Dark, code-first, PowerShell-blue accents, fonts bundled locally (no Google Font
 | `templates/`, `parts/`, `patterns/` | Block templates (home, single, page, archive, search, 404), header/footer, post list |
 
 See `readme.txt` for writing tips (callouts, code blocks).
+
+## License
+
+GPL-2.0-or-later, see [LICENSE](LICENSE). Based on the Cue theme, (C) 2024 SiteNerdy, also GPL-2.0-or-later.
+Bundled fonts (IBM Plex Sans, JetBrains Mono) are under the SIL Open Font License 1.1; license texts are in `assets/fonts/`.

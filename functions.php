@@ -2,6 +2,9 @@
 /**
  * Cue Terminal child theme.
  *
+ * Copyright (C) 2026 cloudkreise. Licensed under GPL-2.0-or-later, see LICENSE.
+ * Based on Cue, (C) 2024 SiteNerdy, GPL-2.0-or-later.
+ *
  * @package cue-terminal
  */
 
