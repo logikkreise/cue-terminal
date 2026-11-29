@@ -1,0 +1,4 @@
+# Keep repo-only files out of the installable theme zip (git archive).
+.github export-ignore
+.gitattributes export-ignore
+README.md export-ignore
