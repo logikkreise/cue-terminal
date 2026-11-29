@@ -186,3 +186,25 @@ pre code { font-family: inherit; background: none; border: 0; padding: 0; color:
 .wp-site-blocks > footer { margin-top: auto; }
 .wp-block-categories.ck-chips { margin-top: .75rem; }
 .wp-block-code code, .wp-block-post-content pre code { white-space: pre; overflow-wrap: normal; word-break: normal; }
+
+/* ---------- label buttons (IMPORTANT / CAUTION) from older posts ---------- */
+.ck-label { --ck-c: var(--ck-ps); margin-bottom: 0 !important; }
+.ck-label--important { --ck-c: #c3a6ff; }
+.ck-label--caution { --ck-c: var(--ck-warn); }
+.ck-label .wp-block-button__link {
+	background: transparent !important; color: var(--ck-c) !important; border: 0; padding: 0;
+	font-family: var(--ck-mono); font-size: .75rem; letter-spacing: .06em; font-weight: 600; cursor: default;
+}
+.ck-label .wp-block-button__link::before { content: "["; opacity: .6; }
+.ck-label .wp-block-button__link::after { content: "]"; opacity: .6; }
+.ck-label {
+	background: color-mix(in srgb, var(--ck-c) 9%, var(--ck-bg));
+	border-left: 3px solid var(--ck-c); border-radius: 0 6px 0 0; padding: .6rem 1.1rem 0;
+}
+.ck-label + * {
+	--ck-c: var(--ck-ps); margin-top: 0 !important; background: color-mix(in srgb, var(--ck-c) 9%, var(--ck-bg));
+	border-left: 3px solid var(--ck-c); border-radius: 0 0 6px 0; padding: .4rem 1.1rem .8rem !important;
+}
+.ck-label--important + * { --ck-c: #c3a6ff; }
+.ck-label--caution + * { --ck-c: var(--ck-warn); }
+.ck-label + :is(ul, ol) { padding-left: 2.4rem !important; }

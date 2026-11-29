@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CUE_TERMINAL_VERSION', '1.0.0' );
+define( 'CUE_TERMINAL_VERSION', '1.0.1' );
 
 /**
  * Front-end assets: extra CSS that theme.json cannot express, and the small
@@ -109,6 +109,36 @@ function cue_terminal_auto_callouts( $html, $block ) {
 	return $html;
 }
 add_filter( 'render_block', 'cue_terminal_auto_callouts', 10, 2 );
+
+/**
+ * Label buttons: older posts mark notes with a red Buttons block without a
+ * link ("IMPORTANT", "CAUTION"). Turn those into a terminal-style label and
+ * let CSS frame the block that follows as a callout.
+ */
+function cue_terminal_label_buttons( $html, $block ) {
+	if ( 'core/buttons' !== $block['blockName'] || is_admin() || false !== strpos( $html, 'href=' ) ) {
+		return $html;
+	}
+	$text = strtolower( trim( wp_strip_all_tags( $html ) ) );
+	$map  = array(
+		'caution'   => 'caution',
+		'warning'   => 'caution',
+		'important' => 'important',
+		'note'      => 'note',
+		'tip'       => 'note',
+	);
+	if ( ! isset( $map[ $text ] ) ) {
+		return $html;
+	}
+	$tags = new WP_HTML_Tag_Processor( $html );
+	if ( $tags->next_tag() ) {
+		$tags->add_class( 'ck-label' );
+		$tags->add_class( 'ck-label--' . $map[ $text ] );
+		return $tags->get_updated_html();
+	}
+	return $html;
+}
+add_filter( 'render_block', 'cue_terminal_label_buttons', 10, 2 );
 
 /** [ck_reading_time] for templates: "8 min read". */
 function cue_terminal_reading_time() {
