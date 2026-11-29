@@ -1,0 +1,25 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|50"},"blockGap":"1.25rem"}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:paragraph {"className":"ck-cmd"} -->
+<p class="ck-cmd"><strong>PS &gt;</strong> Get-Item -Path $RequestedUrl</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"ck-error"} -->
+<p class="ck-error">Get-Item : Cannot find path because it does not exist.
+    + CategoryInfo          : ObjectNotFound: (404) [Get-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">This page doesn't exist.</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>It may have moved. Search the blog or go back to the <a href="/">latest posts</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:search {"label":"Search","showLabel":false,"buttonText":"Enter","buttonPosition":"button-outside"} /--></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
